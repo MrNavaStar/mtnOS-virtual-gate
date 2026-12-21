@@ -17,8 +17,8 @@ function scheduleIdleReset() {
   idleTimer = setTimeout(() => {
     panel.dataset.state = "idle";
     mark.textContent = "READY";
-    eyebrow.textContent = "Present your access card";
-    headline.textContent = "Scan to access the mountain.";
+    eyebrow.textContent = "Present your RFID card";
+    headline.textContent = "Scan to access the hill.";
     detail.textContent = "Hold your RFID card near the reader to get started.";
   }, 5000);
 }
@@ -35,12 +35,12 @@ function showResult(result) {
   const valid = result.valid === true;
   panel.dataset.state = valid ? "valid" : "denied";
   mark.textContent = valid ? "GOOD TO GO" : "CARD NOT VALID";
-  eyebrow.textContent = valid ? "Access confirmed" : "Please contact customer service";
+  eyebrow.textContent = valid ? "Access confirmed" : "Please visit customer service";
   headline.textContent = valid
     ? "You're all set!"
     : "Please visit customer service.";
   detail.textContent = valid
-    ? "Have a great day on the mountain!"
+    ? "Have a great day on the hill!"
     : "Our team can help resolve your card issue.";
   scheduleIdleReset();
 }
